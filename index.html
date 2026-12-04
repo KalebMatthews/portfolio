@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaleb Matthews · Senior Full-Stack Engineer</title>
+<meta name="description" content="Senior full-stack engineer building web, mobile and kiosk products with React, React Native, Flutter and TypeScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #101217; --muted: #5d6370; --line: #e4e5ea; --bg: #fafafa; --card: #fff; --soft: #f1f2f6;
+  --night: #0d0f14; --night-2: #161a22; --night-line: #262b36; --night-muted: #9aa1b0;
+  --accent: #4f6bff; --accent-soft: #eef1ff; --accent-bright: #8fa2ff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 17px/1.6 Geist, system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+img { max-width: 100%; display: block; }
+a { color: var(--accent); }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.03em; line-height: 1.08; margin: 0 0 .5em; }
+h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+h3 { font-size: 1.3rem; letter-spacing: -.02em; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+section { padding: 96px 0; scroll-margin-top: 58px; }
+.eyebrow { font: 500 .76rem/1 "Geist Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.lede { font-size: 1.18rem; color: var(--muted); max-width: 740px; }
+.stack { font: 500 .8rem "Geist Mono", monospace; color: var(--muted); margin: -4px 0 18px; }
+
+/* nav */
+nav { position: sticky; top: 0; z-index: 10; background: rgba(13,15,20,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--night-line); }
+nav .wrap { display: flex; gap: 24px; align-items: center; height: 58px; overflow-x: auto; }
+nav b { color: #fff; margin-right: auto; white-space: nowrap; letter-spacing: -.02em; }
+nav a { color: var(--night-muted); text-decoration: none; font-size: .92rem; white-space: nowrap; }
+nav a:hover { color: #fff; }
+
+/* hero */
+.hero { background: var(--night); color: #fff; padding: 96px 0 104px; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(700px 420px at 85% 10%, rgba(79,107,255,.28), transparent 70%); }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.3rem); }
+.hero h1 em { font-style: normal; color: var(--accent-bright); }
+.hero .lede { color: var(--night-muted); }
+.hero .eyebrow { color: var(--accent-bright); }
+.hero .shot { transform: perspective(1400px) rotateY(-8deg) rotateX(3deg); box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); border-color: var(--night-line); }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: .95rem; text-decoration: none; }
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.ghost { border: 1px solid var(--night-line); color: #fff; }
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 72px; position: relative; }
+.pillar { border-top: 1px solid var(--night-line); padding-top: 16px; }
+.pillar b { display: block; font-size: 1.15rem; letter-spacing: -.02em; margin-bottom: 6px; }
+.pillar span { color: var(--night-muted); font-size: .94rem; }
+
+/* screenshots */
+.shot { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 44px -26px rgba(16,18,23,.4); cursor: zoom-in; margin: 0; }
+.shot .bar { height: 26px; background: var(--soft); display: flex; gap: 6px; align-items: center; padding: 0 12px; }
+.shot .bar i { width: 9px; height: 9px; border-radius: 50%; background: #d3d6de; }
+.hero .shot .bar { background: var(--night-2); }
+.hero .shot .bar i { background: #3a404d; }
+.shot figcaption { padding: 12px 16px 14px; font-size: .92rem; color: var(--muted); }
+.shot figcaption b { color: var(--ink); display: block; font-size: 1rem; }
+.feature { display: grid; grid-template-columns: 1.3fr 1fr; gap: 52px; align-items: center; margin-top: 64px; }
+.feature.flip { grid-template-columns: 1fr 1.3fr; }
+.feature.flip .shot { order: 2; }
+.checks { list-style: none; padding: 0; margin: 0; }
+.checks li { position: relative; padding-left: 28px; margin: .7em 0; color: var(--muted); }
+.checks li::before { content: ""; position: absolute; left: 0; top: .45em; width: 14px; height: 14px; border-radius: 4px; background: var(--accent-soft); border: 2px solid var(--accent); }
+.checks b { color: var(--ink); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-top: 48px; }
+
+/* cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 44px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+.card p { color: var(--muted); margin: 0; font-size: .96rem; }
+.tag { display: inline-block; font: 500 .7rem "Geist Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.dark { background: var(--night); color: #eceef3; }
+.dark .lede, .dark .card p, .dark .stack { color: var(--night-muted); }
+.dark .card { background: var(--night-2); border-color: var(--night-line); }
+.dark .tag, .dark .eyebrow { color: var(--accent-bright); }
+.alt { background: var(--soft); }
+
+/* flow diagram */
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 44px; }
+.node { background: var(--night-2); border: 1px solid var(--night-line); border-radius: 12px; padding: 16px; font-size: .9rem; position: relative; }
+.node b { display: block; font-size: 1rem; margin-bottom: 4px; color: #fff; }
+.node span { color: var(--night-muted); }
+.node:not(:last-child)::after { content: "→"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--accent-bright); font-weight: 700; }
+
+/* experience */
+.role { display: grid; grid-template-columns: 220px 1fr; gap: 32px; padding: 32px 0; border-top: 1px solid var(--line); }
+.role:first-of-type { border-top: 0; }
+.role time { font: 500 .8rem "Geist Mono", monospace; color: var(--muted); letter-spacing: .04em; }
+.role h3 { margin-bottom: .2em; }
+.role .org { color: var(--muted); margin-bottom: 12px; }
+.timeline { border-left: 2px solid var(--line); margin: 24px 0 0 6px; padding-left: 24px; }
+.timeline div { position: relative; margin-bottom: 22px; }
+.timeline div::before { content: ""; position: absolute; left: -32px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
+.timeline b { display: block; }
+.timeline p { margin: 2px 0 0; color: var(--muted); font-size: .96rem; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 44px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chips span { background: var(--soft); border-radius: 999px; padding: 4px 12px; font-size: .86rem; }
+
+footer { background: var(--night); color: var(--night-muted); padding: 88px 0 40px; }
+footer h2 { color: #fff; }
+footer small { display: block; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--night-line); font-size: .85rem; }
+
+dialog { border: 0; padding: 0; background: transparent; max-width: 94vw; }
+dialog::backdrop { background: rgba(8,10,14,.88); }
+dialog img { max-height: 90vh; border-radius: 10px; }
+
+@media (max-width: 900px) {
+  section { padding: 68px 0; }
+  .hero .wrap, .feature, .feature.flip { grid-template-columns: 1fr; gap: 28px; }
+  .hero .shot { transform: none; }
+  .feature.flip .shot { order: 0; }
+  .pillars { grid-template-columns: 1fr 1fr; margin-top: 48px; }
+  .flow { grid-template-columns: 1fr; }
+  .node:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -21px; transform: none; }
+  .role { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-width: 520px) { .pillars { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>Kaleb Matthews</b>
+  <a href="#check-in">Check-in</a>
+  <a href="#platform">Platform</a>
+  <a href="#data">Data</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Senior full-stack engineer</div>
+      <h1>I build products people <em>rely on every week</em>.</h1>
+      <p class="lede">Web, mobile and kiosk software built with React, React Native, Flutter and TypeScript. I'm one of three engineers on an in-house product team, owning a multi-platform product end to end and shipping every week.</p>
+      <div class="links">
+        <a class="btn primary" href="#check-in">See the work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/search.jpg" alt="Check-in kiosk search screen with a touch keypad"></figure>
+    <div class="pillars" style="grid-column:1/-1">
+      <div class="pillar"><b>Offline-first kiosks</b><span>A check-in fleet at 95 locations that keeps running through network outages.</span></div>
+      <div class="pillar"><b>No-code form engine</b><span>Staff have built 200+ forms for web and mobile without a developer.</span></div>
+      <div class="pillar"><b>Built from feedback</b><span>Weekly releases, prioritized from what real users ask for.</span></div>
+      <div class="pillar"><b>Every layer</b><span>UI, APIs, data pipelines, messaging, CI/CD and production support.</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ───────── CHECK-IN ───────── -->
+<section id="check-in">
+  <div class="wrap">
+    <div class="eyebrow">Check-in kiosk platform</div>
+    <h2>From first design to production in two months</h2>
+    <p class="stack">Flutter · SvelteKit · Supabase / PostgreSQL · Node.js</p>
+    <p class="lede">I architected and built the Flutter check-in kiosk myself. Families check in their kids at a touchscreen, secure nametags print, and staff can watch every station from one screen. A SvelteKit web station runs the same flows anywhere a browser does.</p>
+
+    <div class="feature">
+      <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/family-check-in.jpg" alt="Family check-in screen listing each member and their eligible sessions" loading="lazy"><figcaption><b>Family check-in</b>Each person sees only the sessions they're eligible for, based on age, grade and group.</figcaption></figure>
+      <div>
+        <h3>Built for a Sunday-morning rush</h3>
+        <ul class="checks">
+          <li><b>Offline check-in queue.</b> Stations keep checking people in through an outage and sync when they reconnect, without duplicates.</li>
+          <li><b>Security from user feedback.</b> A custom verification workflow based on Authy-style rotating codes protects station setup, admin tools and reprints.</li>
+          <li><b>Shared eligibility logic.</b> The kiosk and the web station run the same rules, so they always agree on who goes where.</li>
+          <li><b>Accessible themes.</b> Branded per program and checked against WCAG AA contrast.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/setup-k12.jpg" alt="Station setup with event, theme and option pickers" loading="lazy"><figcaption><b>Station setup</b>Staff choose the events, theme, printing and keyboard options for each station.</figcaption></figure>
+      <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/admin-code.jpg" alt="Verification code keypad dialog" loading="lazy"><figcaption><b>Verified start</b>A rotating staff code is required to start a station or open admin tools.</figcaption></figure>
+      <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/programs.jpg" alt="Program picker" loading="lazy"><figcaption><b>Program picker</b>Each ministry gets its own branded flow.</figcaption></figure>
+      <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/families.jpg" alt="Household search results" loading="lazy"><figcaption><b>Household match</b>When several families match, contact hints help the right one pick itself.</figcaption></figure>
+      <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/phone-validation.jpg" alt="Pickup phone entry with a validation message" loading="lazy"><figcaption><b>Pickup phone</b>Unusable numbers are caught before a nametag prints.</figcaption></figure>
+      <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/celebration.jpg" alt="Checked-in confirmation screen with confetti" loading="lazy"><figcaption><b>Success screen</b>A short celebration with a staff-set timer, and a tap skips it.</figcaption></figure>
+    </div>
+
+    <div class="feature flip" style="margin-top:88px">
+      <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/student-registration.jpg" alt="New student registration wizard" loading="lazy"><figcaption><b>New student registration</b>A three-step wizard (student, parents, review) that creates the household and checks them in.</figcaption></figure>
+      <div>
+        <h3>First-time guests in under a minute</h3>
+        <p style="color:var(--muted)">I also built the registration flows into the SvelteKit web station. New families and students register on the spot: the household is created, each child is placed in the right grade group, and everyone is checked in to today's events in a single pass.</p>
+        <div class="gallery" style="grid-template-columns:1fr 1fr;gap:14px;margin-top:20px">
+          <figure class="shot"><img src="img/registration-programs.jpg" alt="Registration program picker" loading="lazy"></figure>
+          <figure class="shot"><img src="img/setup-wednesdays.jpg" alt="Station setup in a different theme" loading="lazy"></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── FLEET ───────── -->
+<section class="dark">
+  <div class="wrap">
+    <div class="eyebrow">Fleet operations</div>
+    <h2>95 locations, one view</h2>
+    <p class="lede">Building the kiosk was half the job. The other half was keeping a fleet healthy without anyone driving out to it. Here's how data gets from the church database to a child's nametag.</p>
+    <div class="flow">
+      <div class="node"><b>SQL Server</b><span>Source of truth for people and events</span></div>
+      <div class="node"><b>Dagster pipeline</b><span>Builds a snapshot plus small deltas on a schedule</span></div>
+      <div class="node"><b>Private storage</b><span>Served through short-lived presigned URLs</span></div>
+      <div class="node"><b>Kiosk sync</b><span>Applies deltas and drains the offline queue</span></div>
+      <div class="node"><b>Kiosk UI</b><span>Reads locally and prints nametags</span></div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="tag">Enrollment</div><h3>Device enrollment</h3><p>Each station enrolls with its own secret. Drift is repaired automatically and conflicts show up for staff to resolve.</p></div>
+      <div class="card"><div class="tag">Updates</div><h3>Over-the-air updates</h3><p>Code-push updates, auto-launch and restart, and signed builds for Windows, macOS and Linux.</p></div>
+      <div class="card"><div class="tag">Realtime</div><h3>Supabase Realtime</h3><p>Stations see each other's check-ins live, catch up after a reconnect, and retry when a connection fails.</p></div>
+      <div class="card"><div class="tag">Monitoring</div><h3>Live Check-in Monitor</h3><p>Shows each kiosk's status, current screen, machine stats and printer state, with remote lock and start.</p></div>
+      <div class="card"><div class="tag">Safety</div><h3>Clock-drift protection</h3><p>Detects a wrong system clock, warns on screen, and alerts IT before bad timestamps reach the database.</p></div>
+      <div class="card"><div class="tag">Support</div><h3>On-device diagnostics</h3><p>Sync status, a read-only SQL console, a socket console and print-job history, all on the kiosk itself.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── PLATFORM ───────── -->
+<section id="platform">
+  <div class="wrap">
+    <div class="eyebrow">Church platform</div>
+    <h2>The apps members and staff use every week</h2>
+    <p class="stack">React Native · React / Next.js · SvelteKit · Storyblok · Flutter · Node.js</p>
+    <div class="cards">
+      <div class="card"><div class="tag">Form engine</div><h3>Dynamic forms, no developer needed</h3><p>I designed a form engine that renders on mobile and web. Non-technical staff have built 200+ forms with it on their own.</p></div>
+      <div class="card"><div class="tag">Events &amp; groups</div><h3>Search and registration</h3><p>Events and groups search and registration shipped together with the form engine in one two-month stretch.</p></div>
+      <div class="card"><div class="tag">React Native</div><h3>The original mobile app</h3><p>I built it myself: CRM, shop, chat, maps, video, events, groups, reporting and forms. I'm now contributing to its Flutter rewrite.</p></div>
+      <div class="card"><div class="tag">Staff tools</div><h3>Dashboard &amp; leader portal</h3><p>The original staff dashboard and the group leader portal, built on the same data as the app.</p></div>
+      <div class="card"><div class="tag">Website</div><h3>React → SvelteKit on Storyblok</h3><p>Built the original React/Next.js site with the team, then rebuilt it in SvelteKit with code-backed components staff arrange to publish pages.</p></div>
+      <div class="card"><div class="tag">Shared types</div><h3>One model, every client</h3><p>A TypeScript package generated from the C# back-end models kept the web and mobile apps on the same types.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── DATA ───────── -->
+<section id="data" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Data &amp; orchestration</div>
+    <h2>Pipelines and messaging that run themselves</h2>
+    <p class="stack">Python · Dagster · Elasticsearch · BigQuery · Twilio · SendGrid</p>
+    <div class="cards">
+      <div class="card"><div class="tag">Orchestration</div><h3>Dagster engine</h3><p>Helped build the Python engine behind the scheduled data and messaging pipelines. I wrote and own every groups job.</p></div>
+      <div class="card"><div class="tag">Messaging</div><h3>SMS &amp; email engine</h3><p>Twilio and SendGrid power automated messages, event reminders and contact sync, with opt-in rules built in.</p></div>
+      <div class="card"><div class="tag">Search</div><h3>Elasticsearch importer</h3><p>The importer behind the platform's search, plus an address geocoding job.</p></div>
+      <div class="card"><div class="tag">Reporting</div><h3>BigQuery syncs</h3><p>Pushes platform data into BigQuery so staff can report on it without touching production.</p></div>
+      <div class="card"><div class="tag">Infrastructure</div><h3>Docker, Kubernetes, CI/CD</h3><p>Docker builds, networking and GitHub Actions pipelines for the platform's Kubernetes deployments.</p></div>
+      <div class="card"><div class="tag">Production</div><h3>Production support</h3><p>I own production support for check-in and messaging: fixed silently failing queues, DST scheduling bugs and SMS opt-in compliance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── EXPERIENCE ───────── -->
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">Experience</div>
+    <h2>13+ years in software</h2>
+
+    <div class="role">
+      <time>Jul 2017 – Present</time>
+      <div>
+        <h3>Senior Software Engineer</h3>
+        <div class="org">12Stone Church in-house team, via With One Vision Technologies</div>
+        <p style="color:var(--muted);margin:0">One of three engineers owning the platform staff and members use every week: mobile app, website, kiosks, data pipelines, messaging and search.</p>
+        <div class="timeline">
+          <div><b>React Native on a C# back end</b><p>Built the original mobile app across split repos with a C# API and SQL Server, sharing types with web through a TypeScript package generated from the C# models.</p></div>
+          <div><b>React on the web</b><p>Helped build the React/Next.js website, staff dashboard and group leader portal.</p></div>
+          <div><b>Monorepo &amp; form engine</b><p>Moved to a Next.js / NestJS monorepo, designed the form engine, and shipped events and groups search and registration.</p></div>
+          <div><b>Polyglot platform</b><p>Dagster pipelines, the SvelteKit and Storyblok site, and the Flutter kiosk fleet with its web station.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="role">
+      <time>Apr 2013 – Jul 2017</time>
+      <div>
+        <h3>Programmer/Analyst</h3>
+        <div class="org">MEDITECH · Atlanta, GA</div>
+        <p style="color:var(--muted);margin:0">Fixed customer-escalated bugs in a large proprietary codebase on an Agile team, and triaged the client issue queue.</p>
+      </div>
+    </div>
+
+    <div class="role">
+      <time>Dec 2012</time>
+      <div>
+        <h3>B.S., Software Engineering</h3>
+        <div class="org">Auburn University · Auburn, AL</div>
+      </div>
+    </div>
+
+    <div class="skills">
+      <div class="card"><div class="tag">Frontend &amp; mobile</div><div class="chips"><span>TypeScript</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>React Native</span><span>Flutter / Dart</span><span>Svelte / SvelteKit</span><span>HTML</span><span>CSS</span></div></div>
+      <div class="card"><div class="tag">Backend</div><div class="chips"><span>Node.js</span><span>NestJS</span><span>Hono</span><span>Python</span><span>REST</span><span>GraphQL</span><span>Swagger</span><span>Storyblok</span></div></div>
+      <div class="card"><div class="tag">Data &amp; messaging</div><div class="chips"><span>PostgreSQL / Supabase</span><span>SQL Server</span><span>MySQL</span><span>BigQuery</span><span>Elasticsearch</span><span>Dagster</span><span>Twilio</span><span>SendGrid</span></div></div>
+      <div class="card"><div class="tag">DevOps &amp; tooling</div><div class="chips"><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span><span>Git</span><span>AI-assisted development</span></div></div>
+    </div>
+
+    <div class="card" style="margin-top:18px"><div class="tag">Leadership &amp; volunteer</div><p>Production Director at 12Stone (built and led the Braselton team) · Elementary Tech Volunteer Leader · Audio Engineer</p></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--accent-bright)">Contact</div>
+    <h2>Let's build something people rely on.</h2>
+    <p class="lede" style="color:var(--night-muted)">Based in Braselton, GA, and open to remote work.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:kkmatt11@gmail.com">kkmatt11@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/kaleb-matthews-758b135b">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/KalebMatthews">GitHub</a>
+    </div>
+    <small>Screenshots show the check-in web station running against fictional demo data. No real member information is shown.</small>
+  </div>
+</footer>
+
+<dialog id="zoom" onclick="this.close()"><img alt=""></dialog>
+<script>
+  const zoom = document.getElementById("zoom");
+  document.querySelectorAll(".shot img").forEach((img) =>
+    img.addEventListener("click", () => { zoom.querySelector("img").src = img.src; zoom.querySelector("img").alt = img.alt; zoom.showModal(); }));
+</script>
+</body>
+</html>
